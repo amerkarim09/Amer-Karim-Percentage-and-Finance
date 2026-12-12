@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-percentage-and-finance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Percentage and finance by Amer Karim: percentages and percentage change, simple and compound interest, depreciation, VAT both ways, profit and loss, and splitting an amount in a ratio",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}

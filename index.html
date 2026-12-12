@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — Percentage and Finance</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+textarea{min-height:80px}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+td.en{direction:ltr;text-align:right}
+.err{color:var(--warn);font-weight:600}
+.big{direction:rtl;text-align:center;background:#f0f7fb;border-radius:8px;padding:10px;margin-top:10px;font-size:1rem}
+.big .ltr{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim — Percentage and Finance</h1>
+  <p>النسبة المئوية والتغيير، والفائدة البسيطة والمركبة، والإهلاك، والضريبة، والربح، وقسمة مبلغ بنسبة</p>
+</header>
+<main>
+<section>
+  <h2>1) تغيير بنسبة مئوية</h2>
+  <div class="grid">
+    <div><label for="from">القيمة الأولى</label><input id="from" value="200"></div>
+    <div><label for="to">القيمة التانية</label><input id="to" value="250"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runChange()">احسب</button></p>
+  <div id="cout"></div>
+</section>
+
+<section>
+  <h2>2) زيادة ونقص بنسبة</h2>
+  <div class="grid">
+    <div><label for="amt">المبلغ</label><input id="amt" value="80"></div>
+    <div><label for="pct">النسبة (%)</label><input id="pct" value="15"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runUpDown()">احسب</button></p>
+  <div id="uout"></div>
+</section>
+
+<section>
+  <h2>3) فائدة وإهلاك</h2>
+  <div class="grid">
+    <div><label for="prin">المبلغ</label><input id="prin" value="1000"></div>
+    <div><label for="rate">الفائدة السنوية (%)</label><input id="rate" value="10"></div>
+    <div><label for="years">عدد السنين</label><input id="years" value="2"></div>
+    <div><label for="per">مرات الإضافة في السنة</label><input id="per" value="1"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runInterest()">احسب</button></p>
+  <div id="iout"></div>
+</section>
+
+<section>
+  <h2>4) ضريبة القيمة المضافة</h2>
+  <div class="grid">
+    <div><label for="vamt">المبلغ</label><input id="vamt" value="100"></div>
+    <div><label for="vrate">نسبة الضريبة (%)</label><input id="vrate" value="14"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runVat()">أضف الضريبة</button> <button onclick="runVatBack()">استخرجها من الإجمالي</button></p>
+  <div id="vout"></div>
+</section>
+
+<section>
+  <h2>5) ربح وخسارة</h2>
+  <div class="grid">
+    <div><label for="cost">التكلفة</label><input id="cost" value="250"></div>
+    <div><label for="sell">سعر البيع</label><input id="sell" value="300"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runProfit()">احسب</button></p>
+  <div id="pout"></div>
+</section>
+
+<section>
+  <h2>6) قسمة مبلغ بنسبة</h2>
+  <div class="grid">
+    <div><label for="samt">المبلغ</label><input id="samt" value="100"></div>
+    <div><label for="ratio">النسب (مفصولة بفاصلة)</label><input id="ratio" value="1, 2, 3"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runSplit()">اقسم</button></p>
+  <div id="sout"></div>
+</section>
+<footer>Amer Karim · نسب وفوائد · كل رقم من lib.js نفسه اللي الاختبارات بتشتغل عليه</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function num(id){return Number(document.getElementById(id).value);}
+function fail(id,e){document.getElementById(id).innerHTML='<p class="err">'+e.message+'</p>';}
+function row(t,v){return '<tr><th>'+t+'</th><td class="num">'+v+'</td></tr>';}
+function money(v){return Number(v).toFixed(2);}
+
+function runChange(){
+  try{
+    var c=PercentageAndFinance.percentChange(num('from'),num('to'));
+    var dir={increase:'زيادة',decrease:'نقص','no change':'مفيش تغيير'}[c.direction];
+    document.getElementById('cout').innerHTML='<table>'+
+      row('التغيير',money(c.change))+
+      row('النسبة (%)',c.percent.toFixed(4))+'</table>'+
+      '<div class="big">'+dir+'</div>';
+  }catch(e){fail('cout',e);}
+}
+
+function runUpDown(){
+  try{
+    document.getElementById('uout').innerHTML='<table>'+
+      row('بعد الزيادة',money(PercentageAndFinance.increase(num('amt'),num('pct'))))+
+      row('بعد النقص',money(PercentageAndFinance.decrease(num('amt'),num('pct'))))+
+      row('النسبة من المبلغ',money(PercentageAndFinance.percentOf(num('amt'),num('pct'))))+'</table>';
+  }catch(e){fail('uout',e);}
+}
+
+function runInterest(){
+  try{
+    var si=PercentageAndFinance.simpleInterest(num('prin'),num('rate'),num('years'));
+    var ci=PercentageAndFinance.compound(num('prin'),num('rate'),num('years'),num('per'));
+    var dep=PercentageAndFinance.depreciation(num('prin'),num('rate'),num('years'));
+    document.getElementById('iout').innerHTML='<table>'+
+      row('الفائدة البسيطة',money(si))+
+      row('المبلغ بالفائدة المركبة',money(ci))+
+      row('القيمة بعد الإهلاك',money(dep))+'</table>';
+  }catch(e){fail('iout',e);}
+}
+
+function runVat(){
+  try{
+    var v=PercentageAndFinance.vatOn(num('vamt'),num('vrate'));
+    document.getElementById('vout').innerHTML='<table>'+
+      row('قبل الضريبة',money(v.net))+row('الضريبة',money(v.vat))+row('الإجمالي',money(v.gross))+'</table>';
+  }catch(e){fail('vout',e);}
+}
+
+function runVatBack(){
+  try{
+    var v=PercentageAndFinance.vatFromGross(num('vamt'),num('vrate'));
+    document.getElementById('vout').innerHTML='<table>'+
+      row('قبل الضريبة',money(v.net))+row('الضريبة',money(v.vat))+row('الإجمالي',money(v.gross))+'</table>';
+  }catch(e){fail('vout',e);}
+}
+
+function runProfit(){
+  try{
+    var p=PercentageAndFinance.profitLoss(num('cost'),num('sell'));
+    var kind={profit:'ربح',loss:'خسارة','break even':'لا ربح ولا خسارة'}[p.kind];
+    document.getElementById('pout').innerHTML='<table>'+
+      row('الفرق',money(p.profit))+row('النسبة من التكلفة (%)',p.percent.toFixed(4))+'</table>'+
+      '<div class="big">'+kind+'</div>';
+  }catch(e){fail('pout',e);}
+}
+
+function runSplit(){
+  try{
+    var ratios=document.getElementById('ratio').value.split(',').map(function(s){return s.trim();}).filter(function(s){return s;});
+    var r=PercentageAndFinance.splitByRatio(num('samt'),ratios);
+    var rows=r.shares.map(function(s,i){return '<tr><td class="num">'+(i+1)+'</td><td class="num">'+money(s)+'</td></tr>';}).join('');
+    document.getElementById('sout').innerHTML='<table><tr><th>#</th><th>النصيب</th></tr>'+rows+'</table>'+
+      '<div class="big">المجموع = <span class="ltr">'+money(r.totalShared)+'</span></div>';
+  }catch(e){fail('sout',e);}
+}
+</script>
+</html>
